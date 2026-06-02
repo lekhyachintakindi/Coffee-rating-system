@@ -1,0 +1,119 @@
+<!DOCTYPE html><html>
+<head>
+    <title>The Great Coffee House</title><style>
+    body{
+        font-family: Arial, sans-serif;
+        background:#f4f4f4;
+        margin:0;
+        padding:20px;
+    }
+
+    .container{
+        max-width:900px;
+        margin:auto;
+    }
+
+    .header{
+        background:linear-gradient(135deg,#3E2723,#6D4C41);
+        color:white;
+        text-align:center;
+        padding:30px;
+        border-radius:20px;
+        margin-bottom:20px;
+    }
+
+    .header h1{
+        margin:0;
+        font-size:40px;
+    }
+
+    .header h3{
+        color:#FFE0B2;
+    }
+
+    .header p{
+        color:#F5F5F5;
+    }
+
+    .coffee-card{
+        background:white;
+        border-radius:15px;
+        padding:15px;
+        margin-bottom:15px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        box-shadow:0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .left{
+        display:flex;
+        align-items:center;
+        gap:15px;
+    }
+
+    .coffee-img{
+        width:90px;
+        height:90px;
+        border-radius:12px;
+        object-fit:cover;
+    }
+
+    .vote-btn{
+        background:#2196F3;
+        color:white;
+        border:none;
+        width:50px;
+        height:50px;
+        border-radius:12px;
+        font-size:24px;
+        cursor:pointer;
+    }
+
+    .vote-btn:hover{
+        background:#1976D2;
+    }
+
+    footer{
+        text-align:center;
+        margin-top:20px;
+        color:#777;
+    }
+</style>
+
+</head><body><div class="container"><div class="header">
+    <h1>☕ The Great Coffee House</h1>
+    <h3>Premium Coffee Rating & Voting System</h3>
+    <p>Vote for your favorite coffee and discover the community's top choice.</p>
+</div>
+
+{% for coffee in coffees %}
+
+<div class="coffee-card">
+
+    <div class="left">
+
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=300"
+             class="coffee-img">
+
+        <div>
+            <h3>{{ coffee[1] }}</h3>
+            <p>Votes: {{ coffee[2] }}</p>
+        </div>
+
+    </div>
+
+    <form action="/vote/{{ coffee[0] }}" method="POST">
+        <button class="vote-btn">+</button>
+    </form>
+
+</div>
+
+{% endfor %}
+
+<footer>
+    ☕ Made with Flask & SQLite
+</footer>
+
+</div></body>
+</html>
